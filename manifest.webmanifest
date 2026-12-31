@@ -1,0 +1,19 @@
+{
+  "name": "MUSOC 2027 · Guía de la muestra",
+  "short_name": "MUSOC 2027",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "shortcuts": [
+    {"name":"Mi agenda","url":"./#agenda?tab=pases"},
+    {"name":"Programa","url":"./#programa"},
+    {"name":"Películas","url":"./#peliculas"}
+  ],
+  "display": "standalone",
+  "background_color": "#faf6ee",
+  "theme_color": "#b41925",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
