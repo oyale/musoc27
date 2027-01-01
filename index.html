@@ -1983,7 +1983,7 @@ aside h2{border-radius:var(--radius-control);border:1px solid var(--musoc-tinta)
     .contact input[type=color] {padding:4px}
     .contact small {flex-basis:100%}
     .journey {overflow:auto}
-    .journey a {flex:none;padding:6px;text-decoration:none}
+    .journey a {flex:none;gap:.25em;padding:6px;text-decoration:none}
     .journey a[aria-current] {box-shadow:inset 0 -3px currentColor}
     #selection details[open] {max-height:28dvh;overflow:auto}
     #selection label {display:flex;align-items:center;gap:8px;cursor:pointer}
@@ -2142,7 +2142,7 @@ aside h2{border-radius:var(--radius-control);border:1px solid var(--musoc-tinta)
     border-color:white;
 }
 
-#welcome {width:min(720px,96vw);height:auto;max-height:96dvh;background:var(--ui-surface);color:var(--ui-text)}
+#welcome {width:min(720px,96vw);height:fit-content;max-height:96dvh;background:var(--ui-surface);color:var(--ui-text)}
 #welcome .intro-art {
     flex:none;
     min-height:clamp(115px,26dvh,230px);
@@ -2289,6 +2289,45 @@ div.view-options svg {width:31px;height:22px;fill:currentColor}
     .agenda-view .agenda-tabs a {font-size:.91rem}
     #prefs .theme-option span {font-size:.81rem}
 }
+
+.journey-days {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;border-bottom:1px solid var(--ui-border-soft)}
+.journey-days>a {justify-content:center}
+.journey-days .journey {border:0;padding:0;gap:4px}
+.journey-days .journey a {white-space:nowrap}
+.agenda-view .day-postcard,#installIntro {
+    display:flex;align-items:center;text-align:left;gap:14px;padding:12px 0;
+    font:700 1.35rem/1.1 var(--title);letter-spacing:normal;text-transform:none;
+    color:var(--ui-text);background:none;border:0;border-block:1px solid var(--ui-border-soft);
+}
+.agenda-view .day-postcard {width:100%}
+.agenda-view .day-postcard svg:first-child,#installIntro svg {width:36px;height:32px;color:var(--ui-accent-text);stroke-width:1.6}
+.agenda-view .day-postcard svg:last-child {margin-left:auto;color:var(--ui-accent-text)}
+.agenda-view .day-postcard small,#installIntro small {display:block;margin-top:3px;color:var(--ui-muted);font:400 .9rem/1.3 system-ui,sans-serif}
+.agenda-view .day-postcard:hover,#installIntro:hover {color:var(--ui-accent-text)}
+.agenda-view>[data-tool=share] {border:0;padding-inline:0;margin:4px 0 12px}
+#installIntro {margin:0 clamp(16px,4vw,36px) 16px}
+#installIntro svg {background:#fdc300;color:#23232d;width:42px;height:42px;padding:8px}
+#installGuide {width:min(92vw,26rem);padding:22px;border:0;background:var(--ui-surface);color:var(--ui-text)}
+#installGuide::backdrop {background:#15121add}
+#installGuide form {float:right}
+#installGuide h2 {margin:0;line-height:44px}
+#installGuide ol {padding-left:22px}
+#installGuide li {margin-bottom:10px}
+#installGuide li::marker {color:var(--ui-accent-text);font-weight:bold}
+#installGuide p {font-size:.92rem;color:var(--ui-muted)}
+#welcome:has(#installIntro:not([hidden])) .intro-copy {flex:none;padding-bottom:14px}
+@media (max-width:480px) {
+    #welcome:has(#installIntro:not([hidden])) .intro-art {min-height:clamp(92px,19dvh,155px)}
+}
+@media print {.journey-days,.day-postcard {display:none!important}}
+@media (max-width:480px) {
+    .journey-days .month {display:none}
+    .journey-days .journey {gap:0;scroll-snap-type:x proximity}
+    .journey-days .journey a {flex:0 0 33.333%;padding-inline:1px;justify-content:center;white-space:normal;text-align:center;scroll-snap-align:center;font:700 1rem var(--title)}
+}
+@media (max-width:345px) {
+    .site-header::after {display:none}
+}
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head>
 <body>
@@ -2324,7 +2363,7 @@ div.view-options svg {width:31px;height:22px;fill:currentColor}
     </div>
     <div>
       <h2 class="guide-label" id="guideInfo">Sobre la guía</h2>
-      <button id="setupSettings">Configurar mi guía</button><button id="help">Ayuda</button><button id="festivalInfo">Nuestra muestra</button>
+      <button id="installSettings" hidden>Instalar la guía</button><button id="setupSettings">Configurar mi guía</button><button id="help">Ayuda</button><button id="festivalInfo">Nuestra muestra</button>
       <button id="about">Ver presentación</button>
       <details id="recent" hidden><summary>Fichas recientes</summary><div id="recentItems"></div><button id="clearRecent">Borrar historial de esta pestaña</button></details>
       <button id="shareApp">Compartir la guía</button>
@@ -2374,7 +2413,14 @@ div.view-options svg {width:31px;height:22px;fill:currentColor}
 <h1 id="welcomeTitle">Cine para <em>mirar de otra manera.</em></h1>
 <p>Descubre la XV Muestra de Cine Social y Derechos Humanos de Asturies. Explora las películas, encuentra un pase cerca y prepara tu agenda.</p>
 </div>
+<button id="installIntro" hidden><span>Instalar la guía<small>Tu programa a mano, incluso sin conexión</small></span></button>
 <div class="start"><button id="begin">Explorar películas <span aria-hidden="true">→</span></button><button id="openSchedule">Ver programa</button><button id="setupIntro">Configurar mi guía</button></div>
+</dialog>
+<dialog id="installGuide" aria-labelledby="installTitle">
+  <form method="dialog"><button autofocus aria-label="Cerrar instrucciones">×</button></form>
+  <h2 id="installTitle">Instalar la guía</h2>
+  <ol id="installSteps"></ol>
+  <p>Deja que termine la primera carga con conexión. Las imágenes oficiales necesitan internet.</p>
 </dialog>
 <dialog id="setupGuideDialog" aria-labelledby="setupTitle">
   <h1 id="setupTitle" tabindex="-1">Configura tu guía</h1>
@@ -3574,8 +3620,12 @@ function agendaView(f) {
         ${interests ? pendingSummary(entries) : agendaSummary(entries.map(item=>item.row))}
 
         ${!interests&&!f.day?festivalSummary(agenda.planned()):""}
-        <p class="agenda-hint">${hint}</p>
-        ${entries.length ? tool("share",interests?"Compartir intereses":"Compartir mis pases") : ""}
+        ${!interests && f.day && entries.length ? `
+            <button type="button" class="day-postcard" data-tool="postal">
+                <svg aria-hidden="true" viewBox="0 0 32 24"><path d="M1 2h30v20H1zM17 5v14M21 7h6v4h-6zM20 15h8M20 18h6M2 18l6-7 4 4 4-3"/><circle cx="12" cy="8" r="1.5"/></svg>
+                <span>Postal del día<small>Ver y compartir mi recorrido</small></span>${icon("arrow")}
+            </button>` : `<p class="agenda-hint">${hint}</p>`}
+        ${entries.length ? tool("share",dockSymbol("↥")+(interests?"Compartir intereses":"Compartir mis pases")) : ""}
         ${content || `<div class="agenda-empty"><span class="agenda-empty-icon" aria-hidden="true">${icon(interests ? "heart" : "activity")}</span><strong>${interests?"¿Qué te apetece ver?":"Tu agenda empieza con un pase"}</strong><p>${empty}</p></div>`}
         <details class="management"><summary>Gestionar mi agenda</summary><div class="agenda-tools">
             ${!interests && count ? tool("print","Imprimir")+tool("calendar","Exportar calendario") : ""}
@@ -3652,7 +3702,7 @@ function repaintAgenda(el) {
     const y = scrollY;
     if (page==="agenda") {
         const opened = [...app.querySelectorAll(".festival[open],.management[open]")].map(el=>el.className);
-        app.innerHTML = agendaView(f);
+        renderAgenda(f);
         for(const name of opened)app.querySelector("."+name)?.setAttribute("open","");
     }
     else refresh(false,images.checked && !deferredGallery);
@@ -3931,11 +3981,23 @@ document.addEventListener("click",({target})=>{
 function journey(day){
     const dates=unique(agenda.planned().map(s=>s.date));
     if(!dates.length&&!day)return "";
-    const nav=(date,text)=>`<a href="#agenda?tab=pases${date?"&day="+date:""}" ${day===date?'aria-current="date"':""}>${text}</a>`;
+    const nav=(date,text)=>`<a ${date ? `aria-label="${dateLabel(date)}"` : ""} href="#agenda?tab=pases${date?"&day="+date:""}" ${day===date?'aria-current="date"':""}>${text}</a>`;
     const i=dates.indexOf(day);
-    return `<div class="journey">${nav("","Todos")}${dates.map(d=>nav(d,shortDay(d))).join("")}</div>
-        ${i<0?"":`<div class="agenda-tools">${i?nav(dates[i-1],"← Anterior"):""}
-        <button data-tool="postal">Postal del día</button>${dates[i+1]?nav(dates[i+1],"Siguiente →"):""}</div>`}`;
+    const step = (date,label,symbol) => date
+        ? `<a href="#agenda?tab=pases&day=${date}" aria-label="${label} · ${shortDay(date)}">${icon(symbol)}</a>`
+        : "<span></span>";
+    const strip = `<div class="journey">${nav("","Todos")}${dates.map(d=>nav(d,shortDay(d).replace(/ (\S+)$/,' <span class="month">$1</span>'))).join("")}</div>`;
+    if (i<0 || dates.length===1) return strip;
+    return `<div class="journey-days">${step(dates[i-1],"Anterior","prev")}${strip}${step(dates[i+1],"Siguiente","next")}</div>`;
+}
+function renderAgenda(filters) {
+    app.innerHTML = agendaView(filters);
+    const active = app.querySelector(".journey [aria-current]");
+    if (active) {
+        const strip = active.parentElement;
+        strip.scrollLeft = active.getBoundingClientRect().left - strip.getBoundingClientRect().left
+            - (strip.clientWidth - active.offsetWidth) / 2;
+    }
 }
 function setupSelection(scope){
     const area=$("#selection");
@@ -4202,7 +4264,7 @@ function refreshImages() {
     if (!page)return;
     if (page === "agenda") {
         const expanded = [...app.querySelectorAll("details")].map(node=>node.open);
-        app.innerHTML = agendaView(f);
+        renderAgenda(f);
         app.querySelectorAll("details").forEach((node,i)=>node.open=!!expanded[i]);
     } else refresh(false);
 };
@@ -4395,7 +4457,7 @@ function render(restore=false) {
         listKey = null;
         app.innerHTML = '<h1>Página no encontrada</h1><a href="#programa">Volver al programa</a>';
     } else if (page==="agenda" && !reuse) {
-        app.innerHTML = agendaView(f);
+        renderAgenda(f);
         listKey = contextKey();
         deferredGallery = false;
     } else if (!reuse) {
@@ -4788,5 +4850,58 @@ function ticketStrip(show) {
     }).catch(() => {
         document.querySelector("#offlineStatus").hidden = false;
     });
+}
+
+// La instalación sólo se ofrece en la versión web, fuera de la app instalada.
+if (isSecureContext && "serviceWorker" in navigator) {
+    const standalone = matchMedia("(display-mode: standalone)");
+    const introButton = document.querySelector("#installIntro");
+    const settingsButton = document.querySelector("#installSettings");
+    const instructions = document.querySelector("#installGuide");
+    const installIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 14v6h16v-6"/></svg>';
+    introButton.insertAdjacentHTML("afterbegin",installIcon);
+    settingsButton.insertAdjacentHTML("beforeend",installIcon);
+    const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const steps = appleMobile
+        ? ["Abre esta guía en Safari y toca Compartir.", "Elige «Añadir a pantalla de inicio» y confirma con «Añadir»."]
+        : /Android/.test(navigator.userAgent)
+        ? ["Abre el menú ⋮ del navegador.", "Elige «Instalar aplicación» o «Añadir a pantalla de inicio» y confirma."]
+        : ["Busca el icono de instalación en la barra de direcciones o abre el menú del navegador.",
+           "Elige la opción de instalar esta página como aplicación o añadirla al Dock. Si no aparece, prueba en Chrome o Edge."];
+    for (const text of steps) {
+        const item = document.createElement("li");
+        item.textContent = text;
+        document.querySelector("#installSteps").append(item);
+    }
+    let pendingInstall;
+    let installed = false;
+    function updateInstallation() {
+        const hide = installed || standalone.matches || navigator.standalone === true;
+        introButton.hidden = settingsButton.hidden = hide;
+        if (hide && instructions.open) instructions.close();
+    }
+    window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault();
+        pendingInstall = event;
+    });
+    window.addEventListener("appinstalled", () => {
+        installed = true;
+        pendingInstall = null;
+        updateInstallation();
+    });
+    standalone.addEventListener("change", updateInstallation);
+    updateInstallation();
+    introButton.onclick = settingsButton.onclick = async () => {
+        if (pendingInstall) {
+            const request = pendingInstall;
+            pendingInstall = null;
+            try {
+                await request.prompt();
+                return;
+            } catch { /* El navegador puede retirar la oferta de instalación. */ }
+        }
+        instructions.showModal();
+    };
 }
 </script></body></html>
