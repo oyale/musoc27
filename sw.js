@@ -1,7 +1,7 @@
 // Cada versión contiene el programa y la interfaz en el mismo documento.
-const files = {"index.html": "LCDGcOaBU/W+aZHX8H8RRQGiTqrzaRhwO1E6C/HvR/w=", "manifest.webmanifest": "+s2UwwMPvVn6FnZLsePJEXsPmybM5jipbIRfNhDnNjY=", "icon-192.png": "9dXMX0tKDMSDSAPR76G2/sK8keCqyKpi5RRCM91ih94=", "icon-512.png": "Mxxnu2Pv1339TIZs6vq/sALsRZ0hro9aZN2x1Ij3gAk="};
+const files = {"index.html": "MH6lcYoKBLeVhLOI5DtxgEAY5cxbitv+xxasYcUfijI=", "manifest.webmanifest": "+s2UwwMPvVn6FnZLsePJEXsPmybM5jipbIRfNhDnNjY=", "icon-192.png": "9dXMX0tKDMSDSAPR76G2/sK8keCqyKpi5RRCM91ih94=", "icon-512.png": "Mxxnu2Pv1339TIZs6vq/sALsRZ0hro9aZN2x1Ij3gAk="};
 const prefix = "musoc27:" + self.registration.scope + ":";
-const version = prefix + "4c5bf123713741aeac5757e5a4f9bc6270af2468364e417d5cb86e79391c8e6f";
+const version = prefix + "ae7a88e94a2d5055f3a2a599dcb5baec463cf43eff0a5eca4a5b69bae0277d2c";
 const local = file => new URL(file, self.registration.scope).href;
 
 self.addEventListener("install", event => event.waitUntil((async () => {

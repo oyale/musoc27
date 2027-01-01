@@ -2213,6 +2213,25 @@ aside h2{border-radius:var(--radius-control);border:1px solid var(--musoc-tinta)
     border:0;
     border-radius:0;
 }
+
+#setupGuideDialog {width:min(94vw,36rem);max-height:92dvh;padding:clamp(16px,4vw,28px);background:var(--ui-surface);color:var(--ui-text);border:1px solid var(--ui-border-soft)}
+#setupGuideDialog::backdrop {background:#15121acc}
+#setupGuideDialog h1 {margin:0;padding-bottom:10px;border-bottom:3px solid var(--ui-accent-fill)}
+#setupGuideDialog h2 {margin-top:12px}
+#setupGuideDialog label {display:grid;gap:4px;min-width:0}
+.setup-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.setup-actions {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:16px}
+#setupNext,#setupFinish {background:var(--ui-accent-fill);color:var(--ui-on-accent)}
+#setupPreview {margin-top:14px;padding:12px;background:#faf6ee;color:#23232d;border:1px solid var(--ui-border-soft)}
+#setupPreview[data-preview-theme=dark] {background:#221d21;color:#fff4ed}
+#setupPreview[data-size=large] {font-size:1.18em}
+#setupPreview[data-size=xl] {font-size:1.34em}
+.setup-sample {display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center}
+#setupPreview[data-view=poster] .setup-sample {grid-template-columns:1fr;max-width:160px;margin:auto}
+#setupPreview[data-view=poster] .frame {width:86px}
+#setupPreview[data-view=compact] .setup-sample {grid-template-columns:1fr}
+#setupPreview[data-view=compact] .frame {display:none}
+#setupIntro {background:transparent;color:var(--ui-accent-text)}
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"></head>
 <body>
@@ -2254,7 +2273,7 @@ aside h2{border-radius:var(--radius-control);border:1px solid var(--musoc-tinta)
     </div>
     <div>
       <h2 class="guide-label" id="guideInfo">Sobre la guía</h2>
-      <button id="help">Ayuda</button><button id="festivalInfo">Nuestra muestra</button>
+      <button id="setupSettings">Configurar mi guía</button><button id="help">Ayuda</button><button id="festivalInfo">Nuestra muestra</button>
       <button id="about">Ver presentación</button>
       <details id="recent" hidden><summary>Fichas recientes</summary><div id="recentItems"></div><button id="clearRecent">Borrar historial de esta pestaña</button></details>
       <button id="shareApp">Compartir la guía</button>
@@ -2304,7 +2323,31 @@ aside h2{border-radius:var(--radius-control);border:1px solid var(--musoc-tinta)
 <h1 id="welcomeTitle">Cine para <em>mirar de otra manera.</em></h1>
 <p>Descubre la XV Muestra de Cine Social y Derechos Humanos de Asturies. Explora las películas, encuentra un pase cerca y prepara tu agenda.</p>
 </div>
-<div class="start"><button id="begin">Explorar películas <span aria-hidden="true">→</span></button><button id="openSchedule">Ver programa</button></div>
+<div class="start"><button id="begin">Explorar películas <span aria-hidden="true">→</span></button><button id="openSchedule">Ver programa</button><button id="setupIntro">Configurar mi guía</button></div>
+</dialog>
+<dialog id="setupGuideDialog" aria-labelledby="setupTitle">
+  <h1 id="setupTitle" tabindex="-1">Configura tu guía</h1>
+  <section id="setupAppearance">
+    <h2 tabindex="-1">1 de 2 · Pon la guía a tu gusto</h2>
+    <div class="setup-fields">
+      <label>Vista <select id="setupDensity"><option value="catalog">Catálogo</option><option value="poster">Cartelera</option><option value="compact">Compacto</option></select></label>
+      <label>Tema <select id="setupTheme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+      <label>Texto <select id="setupReading"><option value="normal">Normal</option><option value="large">Grande</option><option value="xl">Muy grande</option></select></label>
+    </div>
+    <div id="setupPreview" aria-label="Vista previa"></div>
+  </section>
+  <section id="setupExplore" hidden>
+    <h2 tabindex="-1">2 de 2 · Empieza a explorar</h2>
+    <label>Localidad <select id="setupTown"><option value="">Toda la muestra</option></select></label>
+    <p><strong>Compartir.</strong> Envía una película, tus intereses o el plan de un día.</p>
+    <p><strong>Con quién voy.</strong> Guarda una lista que te envíen para ver en qué películas o pases coincidís.</p>
+  </section>
+  <div class="setup-actions">
+    <button id="setupSkip">Saltar</button>
+    <button id="setupBack" hidden>Atrás</button>
+    <button id="setupNext">Continuar</button>
+    <button id="setupFinish" hidden>Guardar y explorar</button>
+  </div>
 </dialog>
 <main id="contenido" tabindex="-1"><div id="app"><h1>No se pudo abrir el programa</h1><p>Comprueba que JavaScript está habilitado y vuelve a abrir el archivo.</p><a href="">Reintentar</a></div></main>
   <dialog id="viewer" aria-labelledby="detailTitle">
@@ -4324,7 +4367,7 @@ app.onchange = ({target}) => {
     }
 };
 document.addEventListener("keydown",event => {
-    if ($("#helpDialog").open || $("#postcard").open || $("#festivalDialog").open || $("#explore:not([hidden])")) return;
+    if ($("#setupGuideDialog").open || $("#helpDialog").open || $("#postcard").open || $("#festivalDialog").open || $("#explore:not([hidden])")) return;
     if (viewer.open) {
         if (!shareBox.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         const rel = {ArrowLeft:"prev",ArrowRight:"next"}[event.key];
@@ -4510,6 +4553,69 @@ sheet.addEventListener("toggle",event => {
 document.fonts.ready.then(fit);
 window.addEventListener("resize",()=>{fit();syncDockMetrics()});
 fit();
+
+const setupDialog = $("#setupGuideDialog");
+const setupDensity = $("#setupDensity");
+const setupTheme = $("#setupTheme");
+const setupReading = $("#setupReading");
+const setupTown = $("#setupTown");
+let setupFromWelcome = false;
+for (const town of Object.keys(filters.town[1])) setupTown.add(new Option(town,town));
+
+function paintSetupPreview() {
+    const preview = $("#setupPreview");
+    preview.dataset.view = setupDensity.value;
+    preview.dataset.previewTheme = setupTheme.value==="auto" ? (systemTheme.matches?"dark":"light") : setupTheme.value;
+    preview.dataset.size = setupReading.value;
+    const film = films[0];
+    preview.innerHTML = `<div class="setup-sample">${frame(film,false)}<div><strong>${esc(nameOf(film))}</strong><p>Película · MUSOC 2027</p></div></div>`;
+}
+function setupStep(explore) {
+    $("#setupAppearance").hidden = explore;
+    $("#setupExplore").hidden = !explore;
+    $("#setupBack").hidden = !explore;
+    $("#setupNext").hidden = explore;
+    $("#setupFinish").hidden = !explore;
+    $(explore?"#setupExplore h2":"#setupAppearance h2").focus();
+}
+function openSetup(fromWelcome) {
+    setupFromWelcome = fromWelcome;
+    setupDensity.value = document.documentElement.dataset.density;
+    setupTheme.value = storedThemePreference();
+    setupReading.value = $("#reading").value;
+    try { setupTown.value = localStorage.getItem("musoc27-setup-town") || ""; }
+    catch { setupTown.value = ""; }
+    if (!setupTown.value) setupTown.selectedIndex = 0;
+    paintSetupPreview();
+    setupDialog.showModal();
+    setupStep(false);
+}
+$("#setupIntro").onclick = () => openSetup(true);
+$("#setupSettings").onclick = () => openSetup(false);
+$("#setupAppearance").addEventListener("change",paintSetupPreview);
+systemTheme.addEventListener?.("change",()=>{if(setupDialog.open)paintSetupPreview();});
+$("#setupNext").onclick = () => setupStep(true);
+$("#setupBack").onclick = () => setupStep(false);
+$("#setupSkip").onclick = () => {
+    setupDialog.close();
+    if(setupFromWelcome) $("#begin").click();
+};
+$("#setupFinish").onclick = () => {
+    applyTheme(setupTheme.value,true);
+    applyDensity(setupDensity.value);
+    $("#reading").value = setupReading.value;
+    $("#reading").onchange();
+    try {
+        localStorage.setItem("musoc27-density",setupDensity.value);
+        localStorage.setItem("musoc27-setup-town",setupTown.value);
+    } catch {}
+    setupDialog.close();
+    if(welcome.open) welcome.close();
+    if(!$("#prefs").hidden)settings.click();
+    const destination = setupTown.value ? "#programa?"+new URLSearchParams({town:setupTown.value}) : "#peliculas";
+    history.pushState({},"",destination);
+    render();
+};
 
 // Historial de esta pestaña. Nunca se incorpora a enlaces ni copias de agenda.
 
